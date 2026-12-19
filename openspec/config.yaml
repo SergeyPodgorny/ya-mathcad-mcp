@@ -1,0 +1,133 @@
+schema: spec-driven
+
+context: |
+  Project: Mathcad Prime MCP Reader.
+
+  Purpose:
+    Build an MCP server that reads Mathcad Prime .mcdx documents,
+    extracts mathematical constructs and generates structured
+    pseudocode for subsequent Rust code generation by an LLM.
+
+  Technology:
+    - Python
+    - MCP
+    - XML parsing
+    - JSON serialization
+
+  Target:
+    Rust code generation from structured pseudocode.
+    The MCP server itself is implemented in Python.
+
+  Architecture:
+    .mcdx → worksheet.xml → XML Parser → Source AST
+    → Code Generation IR → Pseudocode → MCP Response
+
+  IR architecture:
+    - Source AST represents the original Mathcad XML structure.
+    - Code Generation IR is a normalized, language-independent
+      representation suitable for pseudocode generation.
+    - Semantic analysis is a transformation step between these
+      representations, not a separate IR level.
+    - Avoid unnecessary intermediate representations.
+
+  Confirmed Mathcad format facts:
+    - .mcdx is a ZIP archive.
+    - The worksheet XML entry is worksheet.xml.
+    - Mathcad uses custom Mathsoft XML namespaces.
+    - Mathematical expressions are represented as structured AST.
+    - Solve Blocks use explicit solve-block-category attributes.
+    - Vectors are represented as matrices with one row or column.
+    - Functions use ml:function and ml:boundVars.
+    - Programming regions contain structured AST elements.
+    - Empty documents contain an empty regions element.
+    - Logical document order follows XML element order.
+    - Physical coordinates must not determine logical order.
+
+  Architectural decisions:
+    - Use two IR levels: Source AST and Code Generation IR.
+    - Preserve source information and document order.
+    - Preserve unknown constructs and report diagnostics.
+    - Never silently discard unsupported constructs.
+    - Do not perform numerical evaluation.
+    - Represent Solve Blocks declaratively.
+    - Do not implement a numerical solver.
+    - Reserve support for units of measurement in the IR.
+    - Defer unit parsing until representative samples are researched.
+    - Generate textual pseudocode deterministically from
+      Code Generation IR.
+    - Keep JSON representations stable and language-independent.
+
+  Research sources:
+    The following files contain the project's research findings.
+    Read relevant documents before changing architecture or
+    implementing XML parsing.
+
+    - research/format-analysis.md:
+        Confirmed .mcdx archive structure, worksheet XML,
+        namespaces and general format analysis.
+
+    - research/construct-mapping.md:
+        Empirically verified XML mappings and examples
+        for the eight researched Mathcad constructs.
+
+    - research/ir-proposal.md:
+        Existing AST-based IR proposal.
+        Treat it as a design proposal, not an unquestionable
+        architectural specification.
+
+    - research/open-questions.md:
+        Outstanding research questions and their current status.
+
+  Research authority:
+    - Empirically confirmed findings take precedence over
+      assumptions and generic OpenXML knowledge.
+    - Do not reintroduce rejected OpenXML approaches such as
+      word/document.xml or w:t-based mathematical parsing.
+    - Do not infer XML structures without empirical evidence.
+    - Do not change confirmed findings without new evidence
+      from actual Mathcad files.
+    - Keep research findings separate from implementation decisions.
+
+  Project constraints:
+    - Do not use Microsoft Office OpenXML assumptions.
+    - Do not parse mathematical expressions using regular expressions.
+    - Do not silently skip unsupported constructs.
+    - Do not introduce speculative architecture.
+    - Do not duplicate research content unnecessarily.
+    - Do not rewrite existing research documents without reason.
+    - Keep implementation focused on the existing project scope.
+
+rules:
+  proposal:
+    - Keep changes focused on the requested capability.
+    - Read relevant research documents before proposing changes.
+    - Preserve confirmed research findings.
+    - Define observable outcomes and acceptance criteria.
+    - Avoid speculative features outside the project scope.
+
+  specs:
+    - Write functional requirements as observable behaviors.
+    - Include Given/When/Then acceptance scenarios.
+    - Specify input and output contracts.
+    - Document errors and diagnostic behavior.
+    - Cover empty documents and unsupported constructs.
+    - Avoid duplicating detailed research findings.
+
+  design:
+    - Prefer the simplest architecture that satisfies requirements.
+    - Use the two-level IR architecture.
+    - Do not introduce additional IR layers without justification.
+    - Keep semantic analysis separate from XML parsing.
+    - Reference existing research instead of duplicating it.
+    - Preserve mathematical meaning during transformations.
+    - Do not assume numerical solver equivalence with Mathcad.
+
+  tasks:
+    - Break implementation into small verifiable tasks.
+    - Implement a working vertical slice before expanding scope.
+    - Include tests for every supported construct.
+    - Use actual Mathcad sample files as test fixtures.
+    - Validate preservation of document order.
+    - Test unknown constructs and diagnostic handling.
+    - Do not add speculative implementation tasks.
+    - Avoid creating documentation artifacts without a concrete need.
