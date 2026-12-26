@@ -1,0 +1,10 @@
+# Mathcad MCP Reader Requirements
+
+# Standard Python libraries (no additional packages needed)
+# The implementation uses only built-in libraries: zipfile, xml.etree.ElementTree, typing
+
+# For MCP protocol support (will be added in later phases)
+# mcp-protocol>=0.1.0  # Placeholder for future MCP protocol implementation
+
+# Testing
+pytest>=6.0.0
