@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "An MCP server that reads Mathcad Prime 12.0.1 .mcdx files and converts them into structured data and pseudocode"
 readme = "README.md"
 authors = [
-    {name = "Mathcad MCP Team", email = "team@mathcad-mcp.com"}
+    {name = "SergeyPodgorny", email = "serkonpod@gmail.com"}
 ]
 license = {text = "MIT"}
 classifiers = [

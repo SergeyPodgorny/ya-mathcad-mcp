@@ -11,12 +11,12 @@ with open("README.md", "r", encoding="utf-8") as fh:
 setup(
     name="mathcad-mcp-reader",
     version="0.1.0",
-    author="Mathcad MCP Team",
-    author_email="team@mathcad-mcp.com",
+    author="SergeyPodgorny",
+    author_email="serkonpod@gmail.com",
     description="An MCP server that reads Mathcad Prime 12.0.1 .mcdx files and converts them into structured data and pseudocode",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/mathcad-mcp/reader",
+    url="https://github.com/SergeyPodgorny/ya-mathcad-mcp",
     packages=find_packages(where="src"),
     package_dir={"": "src"},
     classifiers=[
