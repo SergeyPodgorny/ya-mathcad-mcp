@@ -55,29 +55,29 @@ This document outlines the implementation tasks required to build the Mathcad Pr
 ## Phase 3: Pseudocode Generation
 
 ### Task 3.1: AST-to-Pseudocode Conversion
-- [ ] Implement conversion of mathematical AST nodes to infix pseudocode
-- [ ] Handle basic operators: `plus`, `mult`, `pow`, `equal`, `lessThan`
-- [ ] Support for complex expressions with proper precedence
+- [x] Implement conversion of mathematical AST nodes to infix pseudocode
+- [x] Handle basic operators: `plus`, `mult`, `pow`, `equal`, `lessThan`
+- [x] Support for complex expressions with proper precedence
 
 ### Task 3.2: Variable and Function Pseudocode
-- [ ] Generate pseudocode for scalar variables (`x = 5`)
-- [ ] Create function definitions in pseudocode format (`f(x) := ...`)
-- [ ] Handle parameter lists appropriately
+- [x] Generate pseudocode for scalar variables (`x = 5`)
+- [x] Create function definitions in pseudocode format (`f(x) := ...`)
+- [x] Handle parameter lists appropriately
 
 ### Task 3.3: Vector and Matrix Pseudocode
-- [ ] Convert matrix elements to readable array notation
-- [ ] Format vectors as single-column matrices
-- [ ] Handle multidimensional arrays properly
+- [x] Convert matrix elements to readable array notation
+- [x] Format vectors as single-column matrices
+- [x] Handle multidimensional arrays properly
 
 ### Task 3.4: Programming Construct Pseudocode
-- [ ] Generate pseudocode for for loops (`for i from 0 to 10 { ... }`)
-- [ ] Create conditional statements (`if (condition) { ... } else { ... }`)
-- [ ] Format local variable declarations appropriately
+- [x] Generate pseudocode for for loops (`for i from 0 to 10 { ... }`)
+- [x] Create conditional statements (`if (condition) { ... } else { ... }`)
+- [x] Format local variable declarations appropriately
 
 ### Task 3.5: Solve Block Pseudocode
-- [ ] Generate pseudocode for initial guesses (`y := 1`)
-- [ ] Create constraint expressions (`y = x + 5 * x`)
-- [ ] Format Find operation (`Find(x, y)`)
+- [x] Generate pseudocode for initial guesses (`y := 1`)
+- [x] Create constraint expressions (`y = x + 5 * x`)
+- [x] Format Find operation (`Find(x, y)`)
 
 ## Phase 4: MCP Interface Implementation
 

@@ -5,6 +5,7 @@ Command Line Interface for Mathcad MCP Reader.
 import sys
 import os
 from .core import process_mcdx_file, Document
+from .pseudocode import generate_document_pseudocode
 
 def main():
     """Main function to demonstrate usage"""
@@ -29,6 +30,11 @@ def main():
         # Print basic information about the parsed elements
         for i, element in enumerate(document.elements):
             print(f"  {i+1}: {element.type}")
+            
+        # Generate and display pseudocode
+        print("\n=== Pseudocode Output ===")
+        pseudocode = generate_document_pseudocode(document)
+        print(pseudocode)
             
     except Exception as e:
         print(f"Failed to process file: {e}")
