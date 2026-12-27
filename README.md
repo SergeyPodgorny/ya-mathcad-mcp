@@ -18,6 +18,7 @@ This project implements a local MCP server that extracts content from Mathcad Pr
   - Solve blocks
 - Intermediate Representation (IR) layer for structured data
 - Pseudocode generation from IR elements
+- MCP interface for integration with other tools
 
 ## Installation
 
@@ -31,6 +32,12 @@ pip install .
 
 ```bash
 mathcad-mcp-reader <path-to-file.mcdx>
+```
+
+### Starting the MCP Server
+
+```bash
+mathcad-mcp-server
 ```
 
 ### Python API
@@ -53,7 +60,10 @@ mathcad-mcp-reader/
 │       ├── core.py          # Core processing logic
 │       ├── parser.py        # XML parsing and IR construction
 │       ├── ir.py            # Intermediate representation classes
-│       └── cli.py           # Command line interface
+│       ├── pseudocode.py    # Pseudocode generation
+│       ├── ast_pseudocode.py # AST to pseudocode conversion
+│       ├── cli.py           # Command line interface
+│       └── mcp_interface.py # MCP protocol implementation
 ├── samples/                 # Sample .mcdx files for testing
 ├── tests/                   # Unit tests
 ├── setup.py

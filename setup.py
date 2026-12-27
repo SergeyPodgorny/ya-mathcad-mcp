@@ -31,6 +31,7 @@ setup(
     entry_points={
         "console_scripts": [
             "mathcad-mcp-reader=mathcad_mcp_reader.cli:main",
+            "mathcad-mcp-server=mathcad_mcp_reader.mcp_interface:main",
         ],
     },
 )

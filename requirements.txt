@@ -3,7 +3,7 @@
 # Standard Python libraries (no additional packages needed)
 # The implementation uses only built-in libraries: zipfile, xml.etree.ElementTree, typing
 
-# For MCP protocol support (will be added in later phases)
+# For MCP protocol support
 # mcp-protocol>=0.1.0  # Placeholder for future MCP protocol implementation
 
 # Testing

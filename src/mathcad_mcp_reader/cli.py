@@ -20,6 +20,13 @@ def main():
             pass
         return
     
+    # Check if this is an MCP server invocation (no arguments)
+    if sys.argv[1] == "mcp-server":
+        # Import and run MCP interface
+        from .mcp_interface import main as mcp_main
+        mcp_main()
+        return
+        
     file_path = sys.argv[1]
     
     try:
