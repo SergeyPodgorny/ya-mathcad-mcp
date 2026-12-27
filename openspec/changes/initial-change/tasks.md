@@ -17,7 +17,7 @@ This document outlines the implementation tasks required to build the Mathcad Pr
 - [x] Extract worksheet.xml from the archive
 
 ### Task 1.3: XML Parsing Setup
-- [x] Install and configure XML parsing library (lxml recommended)
+- [x] Install and configure XML parsing library (xml.etree.ElementTree used)
 - [x] Set up namespace handling for ml: and ws: schemas
 - [x] Create basic XML document loading functionality
 

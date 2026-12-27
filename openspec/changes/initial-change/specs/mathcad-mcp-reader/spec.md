@@ -104,3 +104,29 @@ The server produces structured data representing the mathematical content in a s
 - Preserve mathematical semantics
 - Never execute Find or implement numerical solvers
 - Do not modify original sample files
+
+## Implementation Structure
+
+The implementation follows a layered architecture:
+
+1. **Document Reading Layer** - ZIP archive extraction and basic XML parsing using Python's `zipfile` and `xml.etree.ElementTree`
+2. **Format Parsing Layer** - Namespace-aware XML parsing with XPath-based navigation to extract constructs
+3. **Intermediate Representation (IR) Layer** - Abstract representation of mathematical constructs with distinct classes for each construct type
+4. **Pseudocode Generation Layer** - Conversion from IR to readable pseudocode representations
+5. **MCP Interface Layer** - Standard MCP protocol implementation using stdio transport
+
+### Implementation Details
+
+The implementation is organized into the following modules:
+- `core.py` - Core processing functions and document structure handling
+- `ir.py` - Intermediate Representation classes (ElementBase, ScalarVariable, Function, etc.)
+- `parser.py` - XML parsing logic that converts XML elements to IR elements
+- `cli.py` - Command-line interface for testing and demonstration
+
+The system processes documents in this order:
+1. Extract ZIP archive and read worksheet.xml
+2. Parse XML with namespace awareness 
+3. Identify constructs and convert to IR elements
+4. Order elements according to source document sequence
+5. Generate pseudocode representations from IR
+6. Return structured output via MCP protocol

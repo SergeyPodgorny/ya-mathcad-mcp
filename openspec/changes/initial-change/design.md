@@ -14,7 +14,7 @@ The system follows a layered architecture to maintain separation of concerns:
    - Document structure validation
 
 2. **Format Parsing Layer**
-   - XML AST extraction using lxml or similar library
+   - XML AST extraction using xml.etree.ElementTree 
    - Namespace-aware parsing for `ml:` and `ws:` schemas
    - Construct identification based on XML structure and attributes
 
@@ -46,7 +46,7 @@ The document reading layer handles:
 ### 2. Format Parsing Layer
 
 The format parsing layer implements:
-- Namespace-aware XML parsing with `lxml.etree` or equivalent
+- Namespace-aware XML parsing with `xml.etree.ElementTree`
 - XPath-based navigation to extract constructs
 - Special handling for solve blocks using the `solve-block-category` attribute
 - Matrix dimension detection for vector identification
