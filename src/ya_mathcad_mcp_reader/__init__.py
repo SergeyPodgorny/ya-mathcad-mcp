@@ -1,5 +1,5 @@
 """
-Mathcad Prime MCP Reader - An MCP server that reads Mathcad Prime 12.0.1 .mcdx files
+ya-Mathcad Prime MCP Reader - An MCP server that reads Mathcad Prime 12.0.1 .mcdx files
 and converts them into structured data and pseudocode.
 
 This implementation follows the OpenSpec workflow with layered architecture:

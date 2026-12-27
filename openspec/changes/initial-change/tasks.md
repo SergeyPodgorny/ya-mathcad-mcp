@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document outlines the implementation tasks required to build the Mathcad Prime MCP Reader. The tasks are organized by phase and reflect the layered architecture design.
+This document outlines the implementation tasks required to build the ya-Mathcad Prime MCP Reader. The tasks are organized by phase and reflect the layered architecture design.
 
 ## Phase 1: Document Reading and XML Parsing
 

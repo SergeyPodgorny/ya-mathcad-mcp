@@ -9,7 +9,7 @@ with open("README.md", "r", encoding="utf-8") as fh:
     long_description = fh.read()
 
 setup(
-    name="mathcad-mcp-reader",
+    name="ya-mathcad-mcp-reader",
     version="0.1.0",
     author="SergeyPodgorny",
     author_email="serkonpod@gmail.com",
@@ -30,8 +30,8 @@ setup(
     ],
     entry_points={
         "console_scripts": [
-            "mathcad-mcp-reader=mathcad_mcp_reader.cli:main",
-            "mathcad-mcp-server=mathcad_mcp_reader.mcp_interface:main",
+            "ya-mathcad-mcp-reader=ya_mathcad_mcp_reader.cli:main",
+            "ya-mathcad-mcp-server=ya_mathcad_mcp_reader.mcp_interface:main",
         ],
     },
 )

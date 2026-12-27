@@ -9,8 +9,8 @@ import os
 # Add the src directory to the path so we can import our modules
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
 
-from mathcad_mcp_reader.pseudocode import generate_document_pseudocode
-from mathcad_mcp_reader.ir import Document, ScalarVariable, Expression
+from ya_mathcad_mcp_reader.pseudocode import generate_document_pseudocode
+from ya_mathcad_mcp_reader.ir import Document, ScalarVariable, Expression
 
 def test_basic_pseudocode():
     """Test basic pseudocode generation."""
