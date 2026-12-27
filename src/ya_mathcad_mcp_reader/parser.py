@@ -66,17 +66,24 @@ def parse_define_element(define_element: ET.Element, source_order: int) -> List[
     Returns:
         List of parsed IR elements (typically scalar variable)
     """
-    # Extract the variable name (should be in ml:id child)
-    id_elements = define_element.findall(".//ml:id")
-    if id_elements:
-        var_name = id_elements[0].text
-        # The value is usually the second child element
-        value_element = None
-        for child in define_element:
-            if not child.tag.endswith('id'):
-                value_element = child
-                break
-        
+    # Extract the variable name by looking for any child with 'id' in tag name
+    # Avoid namespace-qualified searches which cause ElementTree errors
+    var_name = None
+    
+    # Look for id elements directly by checking all children
+    for child in define_element:
+        if 'id' in child.tag.lower():
+            var_name = child.text
+            break
+    
+    # The value is usually the second child element (skip id)
+    value_element = None
+    for child in define_element:
+        if not ('id' in child.tag.lower()):
+            value_element = child
+            break
+    
+    if var_name is not None:
         return [ScalarVariable(var_name, value_element, source_order)]
     
     return [UnknownConstruct(ET.tostring(define_element).decode(), 

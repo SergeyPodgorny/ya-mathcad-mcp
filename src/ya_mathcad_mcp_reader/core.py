@@ -7,14 +7,6 @@ import xml.etree.ElementTree as ET
 from typing import List, Optional, Dict, Any
 from .ir import Document, ElementBase
 
-# Define namespaces used in Mathcad XML
-MATH_NAMESPACE = "http://schemas.mathsoft.com/math50"
-WORKSHEET_NAMESPACE = "http://schemas.mathsoft.com/worksheet50"
-
-# Register namespaces for ElementTree
-ET.register_namespace("ml", MATH_NAMESPACE)
-ET.register_namespace("ws", WORKSHEET_NAMESPACE)
-
 def extract_zip_file(zip_path: str) -> ET.ElementTree:
     """
     Extract worksheet.xml from a .mcdx ZIP file and parse it as XML.
@@ -57,22 +49,70 @@ def parse_worksheet_root(root: ET.Element) -> Document:
     
     document = Document()
     
-    # Find regions in the worksheet
-    regions = root.findall(".//region")
+    # Find regions in the worksheet - they are inside a <regions> element
+    # Since ElementTree's find operations have issues with namespace handling,
+    # we need to manually search through children of the root element
+    
+    # Look for regions container by examining direct children of root
+    regions_container = None
+    for child in root:
+        if 'regions' in child.tag.lower():
+            regions_container = child
+            break
+            
+    if regions_container is not None:
+        # Get all region children from the regions container 
+        regions = []
+        for child in regions_container:
+            if 'region' in child.tag.lower():
+                regions.append(child)
+    else:
+        # Fallback for files without regions container - look directly at root
+        regions = []
+        for child in root:
+            if 'region' in child.tag.lower():
+                regions.append(child)
+    
+    print(f"DEBUG: Found {len(regions)} regions")
     
     for i, region in enumerate(regions):
-        # Process math elements within each region
-        math_elements = region.findall(".//math")
-        for math_element in math_elements:
-            elements = parse_math_element(math_element, i)
-            for element in elements:
-                document.add_element(element)
+        # Process math elements within each region by checking children directly
+        # This avoids namespace issues that findall() has with prefixes like "ml:id"
+        math_elements = []
+        for child in region:
+            if 'math' in child.tag.lower():
+                math_elements.append(child)
                 
-        # Check if this is a solve block region
-        solveblock_elements = region.findall(".//solveblock")
+        print(f"DEBUG: Found {len(math_elements)} math elements in region {i}")
+        
+        for math_element in math_elements:
+            try:
+                elements = parse_math_element(math_element, i)
+                for element in elements:
+                    document.add_element(element)
+            except Exception as e:
+                print(f"DEBUG ERROR parsing math element: {e}")
+                # Add an unknown construct instead of failing
+                from .ir import UnknownConstruct
+                document.add_element(UnknownConstruct(ET.tostring(math_element).decode(), 
+                                                    f"Error parsing math element: {e}", i))
+                
+        # Check if this is a solve block region by checking children directly
+        solveblock_elements = []
+        for child in region:
+            if 'solveblock' in child.tag.lower():
+                solveblock_elements.append(child)
+                
         for solveblock_element in solveblock_elements:
-            solve_block = parse_solve_block_element(solveblock_element, i)
-            document.add_element(solve_block)
+            try:
+                solve_block = parse_solve_block_element(solveblock_element, i)
+                document.add_element(solve_block)
+            except Exception as e:
+                print(f"DEBUG ERROR parsing solve block element: {e}")
+                # Add an unknown construct instead of failing
+                from .ir import UnknownConstruct
+                document.add_element(UnknownConstruct(ET.tostring(solveblock_element).decode(), 
+                                                    f"Error parsing solve block element: {e}", i))
     
     return document
 
@@ -98,3 +138,14 @@ def process_mcdx_file(file_path: str) -> Document:
     except Exception as e:
         print(f"Error processing {file_path}: {e}")
         raise
+
+# Make sure we're not importing anything that might cause namespace issues
+if __name__ == "__main__":
+    # For testing purposes only
+    import sys
+    if len(sys.argv) > 1:
+        try:
+            doc = process_mcdx_file(sys.argv[1])
+            print(f"Document contains {len(doc.elements)} elements")
+        except Exception as e:
+            print(f"Error: {e}")
